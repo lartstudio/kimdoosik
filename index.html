@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>송장 맞추기</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141a2e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="송장 맞추기">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
 /* VOICE: 매일 쓰는 일 도구. 한눈에 «어디에 무엇을» 넣는지 보여야 한다.
@@ -31,11 +37,15 @@ button,input,select{font:inherit}svg{display:block}
 .mark{flex:none;width:56px;height:56px;border-radius:16px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0;font-weight:900;letter-spacing:-.5px}
 .lead{color:var(--mute);margin:4px 0 0;font-size:15px}
+.inst{margin-left:auto;flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;display:none}
+.inst.show{display:inline-block}
+@media(max-width:520px){.top{flex-wrap:wrap}.inst{margin-left:70px}}
 .safe{display:inline-block;font-size:13px;color:var(--a);background:var(--ab);border-radius:999px;padding:4px 12px;margin-top:12px}
 </style>
 <div class="top">
   <div class="mark" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="11" height="14" rx="2"/><rect x="20" y="4" width="11" height="14" rx="2"/><path d="M8.5 18v4a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-4"/><path d="M17 25v6M13.5 28l3.5 3 3.5-3"/></svg></div>
   <div><h1>송장 맞추기</h1><p class="lead">주문 파일 + 송장 파일을 넣으면, 네이버에 올릴 파일이 나와요. 번호를 손으로 옮겨 적지 않아요.</p></div>
+  <button type="button" class="inst" id="inst">앱으로 설치</button>
 </div>
 <span class="safe">● 파일은 이 화면 안에서만 읽어요. 어디로도 보내지 않아요.</span>
 
@@ -56,7 +66,7 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0;font-weight:900;lett
 <nav class="flow" aria-label="진행 순서">
   <a class="fb fa" id="p1" href="#s1"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="tick">✓</span></span><b>① 주문 파일</b><small>네이버 스마트스토어에서 받은 것</small></a>
   <span class="op" aria-hidden="true">+</span>
-  <a class="fb fbb" id="p2" href="#s2"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span class="tick">✓</span></span><b>② 송장 파일</b><small>CJ대한통운 사이트에서 받은 것</small></a>
+  <a class="fb fbb" id="p2" href="#s2"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span class="tick">✓</span></span><b>② 송장 파일</b><small><span class="cname">CJ대한통운</span> 사이트에서 받은 것</small></a>
   <span class="op" aria-hidden="true">=</span>
   <a class="fb fc" id="p3" href="#s3"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span class="tick">✓</span></span><b>③ 올릴 파일</b><small>네이버 엑셀 일괄발송용</small></a>
 </nav>
@@ -102,12 +112,12 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0;font-weight:900;lett
 </section>
 <div class="join" aria-hidden="true">+</div>
 <section class="st sb" id="s2">
-  <div class="sh"><span class="num">2</span><div><h2>송장 파일 <span style="font-weight:500">· CJ대한통운</span></h2><p>운송장번호가 붙어서 나온 목록이에요</p></div><span class="state" id="t2">아직 안 넣음</span></div>
+  <div class="sh"><span class="num">2</span><div><h2>송장 파일 <span style="font-weight:500">· <span class="cname">CJ대한통운</span></span></h2><p>운송장번호가 붙어서 나온 목록이에요</p></div><span class="state" id="t2">아직 안 넣음</span></div>
   <div class="bd">
-    <p class="where">받는 곳 <span>CJ 택배 사이트</span>›<span>운송장 출력 후</span>›<span>엑셀 다운로드</span></p>
+    <div class="row" style="margin:0 0 12px"><div class="fld"><label for="carrier">먼저 택배사 고르기 (네이버에 이 이름으로 올라가요)</label><select id="carrier"><option>CJ대한통운</option><option>우체국택배</option><option>롯데택배</option><option>한진택배</option><option>로젠택배</option></select></div></div>
+    <p class="where">받는 곳 <span><span class="cname">CJ대한통운</span> 사이트</span>›<span>운송장 출력 후</span>›<span>엑셀 다운로드</span></p>
     <label class="drop" id="d2"><input type="file" id="f2" accept=".xlsx,.xls,.csv"><span class="big">송장 파일을 여기에</span><span class="pick" aria-hidden="true">파일 고르기</span><span class="eg">「운송장번호」와 「고객주문번호」 칸이 있는 파일</span></label>
     <div class="got"><span aria-hidden="true">📄</span><b id="n2"></b><button type="button" id="x2">다른 파일</button></div>
-    <div class="row"><div class="fld"><label for="carrier">택배사 (네이버에 적히는 이름)</label><select id="carrier"><option>CJ대한통운</option><option>우체국택배</option><option>롯데택배</option><option>한진택배</option><option>로젠택배</option></select></div></div>
     <div class="msg" id="m2"></div>
   </div>
 </section>
@@ -162,7 +172,7 @@ th{font-size:12px;color:var(--mute);font-weight:500;background:var(--card);white
 </details>
 
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="xlsx.full.min.js"></script>
 <script id="core">
 /* ── 핵심 규칙 (화면과 분리 — 시험 가능) ───────────────────────────── */
 var SJ = {
@@ -426,7 +436,7 @@ var SJ = {
     if(c.y) note+=`「확인 필요」 ${c.y}줄은 기본으로 빼요. 아래 표를 보고 맞으면 체크해서 넣으세요.\n`;
     if(c.r) note+=`「송장 못 찾음」 ${c.r}줄은 파일에 안 들어가요 — 택배 접수가 빠졌는지 확인해 주세요.\n`;
     if(result.extra) note+=`송장 파일에만 있는 송장 ${result.extra}개는 쓰지 않았어요: ${result.extraRows.slice(0,5).map(b=>mask(b.nm)+' '+b.w).join(', ')}${result.extra>5?' …':''} (주문 파일에 없는 분이에요)\n`;
-    if(result.manual) note+=`이 송장 파일에는 고객주문번호가 없어서 받는 분 이름·전화로 맞췄어요. CJ에 엑셀로 접수하면 주문번호로 정확히 맞아요.`;
+    if(result.manual) note+=`이 송장 파일에는 고객주문번호가 없어서 받는 분 이름·전화로 맞췄어요. ${$('carrier').value}에 엑셀로 접수하면 주문번호로 정확히 맞아요.`;
     say('m3', note.trim() || '전부 짝이 맞아요.', (c.y||c.r||dup)?'':'ok');
     const lab={ok:['ok','짝 맞음'],y:['y','확인 필요'],r:['r','못 찾음']};
     const cell=(i,cls,h)=>`<td${cls?` class="${cls}"`:''} data-l="${LAB[i]}">${h}</td>`;
@@ -467,10 +477,17 @@ var SJ = {
   $('x2').addEventListener('click', ()=>{ bills=null; mark(2,false,'아직 안 넣음'); say('m2',''); run(); });
   let pwT=null; $('pw').addEventListener('input', ()=>{ clearTimeout(pwT); pwT=setTimeout(load1,600); });
   $('incY').addEventListener('change', ()=> result && orders && bills && draw());
-  $('carrier').addEventListener('change', ()=>{ try{ localStorage.setItem(CK, $('carrier').value); }catch(e){} });
+  const cShow = () => { document.querySelectorAll('.cname').forEach(e => { e.textContent = $('carrier').value; }); };
+  $('carrier').addEventListener('change', ()=>{ try{ localStorage.setItem(CK, $('carrier').value); }catch(e){} cShow(); if(result && orders && bills) draw(); });
   try{ const cv=localStorage.getItem(CK); if(cv && [...$('carrier').options].some(o=>o.value===cv)) $('carrier').value=cv; }catch(e){}
   $('hx').addEventListener('click', ()=>{ hSet([]); hDraw(); if(result && orders && bills) draw(); });
-  hDraw();
+  cShow(); hDraw();
+  /* 앱으로 설치(PWA) — 설치할 수 있을 때만 버튼이 보인다 */
+  let instEv=null;
+  window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); instEv=e; $('inst').classList.add('show'); });
+  window.addEventListener('appinstalled', ()=>{ instEv=null; $('inst').classList.remove('show'); });
+  $('inst').addEventListener('click', async()=>{ if(!instEv) return; instEv.prompt(); try{ await instEv.userChoice; }catch(e){} instEv=null; $('inst').classList.remove('show'); });
+  if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
   $('dl').addEventListener('click', save);
   document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click', ()=>{ filt=b.dataset.f; document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); draw(); }));
 }

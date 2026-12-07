@@ -1,0 +1,16 @@
+{
+  "name": "송장 맞추기",
+  "short_name": "송장 맞추기",
+  "description": "네이버 주문 파일 + 택배 송장 파일 → 엑셀 일괄발송 파일",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#141a2e",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
