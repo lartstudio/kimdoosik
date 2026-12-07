@@ -112,7 +112,7 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0;font-weight:900;lett
   <div class="bd">
     <p class="where">받는 곳 <span>판매자센터</span>›<span>발주/발송관리</span>›<span>엑셀 다운로드</span></p>
     <div class="lkrow"><a class="lk" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">스마트스토어 판매자센터 열기 ↗</a></div>
-    <label class="drop" id="d1"><input type="file" id="f1" accept=".xlsx,.xls,.csv"><span class="big">주문 파일을 여기에</span><span class="pick" aria-hidden="true">파일 고르기</span><span class="eg">파일 이름 예: 스마트스토어_선택주문발주발송관리_날짜.xlsx</span></label>
+    <label class="drop" id="d1"><input type="file" id="f1"><span class="big">주문 파일을 여기에</span><span class="pick" aria-hidden="true">파일 고르기</span><span class="eg">파일 이름 예: 스마트스토어_선택주문발주발송관리_날짜.xlsx</span></label>
     <div class="got"><span aria-hidden="true">📄</span><b id="n1"></b><button type="button" id="x1">다른 파일</button></div>
     <div class="row"><div class="fld"><label for="pw">엑셀 비밀번호 (받을 때 정한 것)</label><input id="pw" type="password" autocomplete="off" placeholder="없으면 비워 두기"></div></div>
     <div class="msg" id="m1"></div>
@@ -126,7 +126,7 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0;font-weight:900;lett
     <p class="where">받는 곳 <span><span class="cname">CJ대한통운</span> 사이트</span>›<span>운송장 출력 후</span>›<span>엑셀 다운로드</span></p>
     <div class="lkrow"><a class="lk" id="clk" href="https://www.cjlogistics.com/" target="_blank" rel="noopener"><span class="cname">CJ대한통운</span> 사이트 열기 ↗</a><button type="button" class="lkedit" id="cled">주소 바꾸기</button></div>
     <div class="lkbox" id="clbox"><input id="clin" type="url" inputmode="url" placeholder="평소 쓰는 택배 접수 사이트 주소 (https://…)" aria-label="택배사 사이트 주소"><button type="button" id="clsv">저장</button></div>
-    <label class="drop" id="d2"><input type="file" id="f2" accept=".xlsx,.xls,.csv"><span class="big">송장 파일을 여기에</span><span class="pick" aria-hidden="true">파일 고르기</span><span class="eg">「운송장번호」와 「고객주문번호」 칸이 있는 파일</span></label>
+    <label class="drop" id="d2"><input type="file" id="f2"><span class="big">송장 파일을 여기에</span><span class="pick" aria-hidden="true">파일 고르기</span><span class="eg">「운송장번호」와 「고객주문번호」 칸이 있는 파일</span></label>
     <div class="got"><span aria-hidden="true">📄</span><b id="n2"></b><button type="button" id="x2">다른 파일</button></div>
     <div class="msg" id="m2"></div>
   </div>
@@ -417,7 +417,9 @@ var SJ = {
   /* ★어느 칸에 넣든 «파일을 보고» 제자리로 보낸다 — 1번·2번을 바꿔 넣어도 사고가 안 난다 */
   async function take(file, slot){
     if(!file) return;
-    const buf = await file.arrayBuffer();
+    let buf;
+    try{ buf = await file.arrayBuffer(); }
+    catch(e){ say('m'+slot,'파일을 읽지 못했어요. 카톡에서 받은 파일이면 먼저 「저장」해서 내 파일(다운로드)에 넣은 뒤 다시 골라 주세요.','bad'); return; }
     if(!buf.byteLength){ say('m'+slot,'빈 파일이에요','bad'); return; }
     if(isPwFile(buf)){ buf1=buf; $('n1').textContent=file.name; if(slot===2) say('m2','방금 파일은 주문 파일이라 ①번에 넣었어요.','info'); return load1(); }
     let wb; try{ wb = XLSX.read(new Uint8Array(buf), {type:'array'}); }catch(e){ say('m'+slot,'엑셀 파일이 아니에요','bad'); return; }
@@ -477,7 +479,7 @@ var SJ = {
   }
   const hook = (n) => {
     const d=$('d'+n), f=$('f'+n);
-    f.addEventListener('change', e=>{ take(e.target.files[0], n); f.value=''; });
+    f.addEventListener('change', async e=>{ const file=e.target.files[0]; try{ await take(file, n); } finally { f.value=''; } });
     d.addEventListener('dragover', e=>{ e.preventDefault(); d.classList.add('over'); });
     d.addEventListener('dragleave', ()=>d.classList.remove('over'));
     d.addEventListener('drop', e=>{ e.preventDefault(); e.stopPropagation(); d.classList.remove('over'); take(e.dataTransfer.files[0], n); });
