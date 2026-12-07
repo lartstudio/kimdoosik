@@ -98,12 +98,20 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0;font-weight:900;lett
 .fld{display:flex;flex-direction:column;gap:4px}.fld label{font-size:13px;color:var(--mute)}
 .fld input,.fld select{height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px;min-width:170px}
 .msg{font-size:14px;margin-top:10px;white-space:pre-line}.msg.ok{color:var(--a)}.msg.bad{color:var(--bad);background:var(--badb);border-radius:10px;padding:8px 12px}.msg.info{color:var(--b);background:var(--bb);border-radius:10px;padding:8px 12px}
+.lk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid;font-weight:700;font-size:14px;text-decoration:none;background:var(--bg)}
+.sa .lk{color:var(--a)}.sb .lk{color:var(--b)}.sc .lk{color:var(--c)}
+.lkrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.lkedit{min-height:44px;padding:0 10px;border:0;background:transparent;color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer}
+.lkbox{display:none;gap:8px;flex-wrap:wrap;align-items:end;margin:0 0 12px}.lkbox.show{display:flex}
+.lkbox input{flex:1 1 220px;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:15px}
+.lkbox button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--b);color:#fff;font-weight:700;cursor:pointer}
 .join{display:grid;place-items:center;height:44px;font-size:28px;font-weight:900;color:var(--mute)}
 </style>
 <section class="st sa" id="s1">
   <div class="sh"><span class="num">1</span><div><h2>주문 파일 <span style="font-weight:500">· 네이버 스마트스토어</span></h2><p>오늘 보낼 주문 목록이에요</p></div><span class="state" id="t1">아직 안 넣음</span></div>
   <div class="bd">
     <p class="where">받는 곳 <span>판매자센터</span>›<span>발주/발송관리</span>›<span>엑셀 다운로드</span></p>
+    <div class="lkrow"><a class="lk" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">스마트스토어 판매자센터 열기 ↗</a></div>
     <label class="drop" id="d1"><input type="file" id="f1" accept=".xlsx,.xls,.csv"><span class="big">주문 파일을 여기에</span><span class="pick" aria-hidden="true">파일 고르기</span><span class="eg">파일 이름 예: 스마트스토어_선택주문발주발송관리_날짜.xlsx</span></label>
     <div class="got"><span aria-hidden="true">📄</span><b id="n1"></b><button type="button" id="x1">다른 파일</button></div>
     <div class="row"><div class="fld"><label for="pw">엑셀 비밀번호 (받을 때 정한 것)</label><input id="pw" type="password" autocomplete="off" placeholder="없으면 비워 두기"></div></div>
@@ -116,6 +124,8 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0;font-weight:900;lett
   <div class="bd">
     <div class="row" style="margin:0 0 12px"><div class="fld"><label for="carrier">먼저 택배사 고르기 (네이버에 이 이름으로 올라가요)</label><select id="carrier"><option>CJ대한통운</option><option>우체국택배</option><option>롯데택배</option><option>한진택배</option><option>로젠택배</option></select></div></div>
     <p class="where">받는 곳 <span><span class="cname">CJ대한통운</span> 사이트</span>›<span>운송장 출력 후</span>›<span>엑셀 다운로드</span></p>
+    <div class="lkrow"><a class="lk" id="clk" href="https://www.cjlogistics.com/" target="_blank" rel="noopener"><span class="cname">CJ대한통운</span> 사이트 열기 ↗</a><button type="button" class="lkedit" id="cled">주소 바꾸기</button></div>
+    <div class="lkbox" id="clbox"><input id="clin" type="url" inputmode="url" placeholder="평소 쓰는 택배 접수 사이트 주소 (https://…)" aria-label="택배사 사이트 주소"><button type="button" id="clsv">저장</button></div>
     <label class="drop" id="d2"><input type="file" id="f2" accept=".xlsx,.xls,.csv"><span class="big">송장 파일을 여기에</span><span class="pick" aria-hidden="true">파일 고르기</span><span class="eg">「운송장번호」와 「고객주문번호」 칸이 있는 파일</span></label>
     <div class="got"><span aria-hidden="true">📄</span><b id="n2"></b><button type="button" id="x2">다른 파일</button></div>
     <div class="msg" id="m2"></div>
@@ -153,7 +163,8 @@ th{font-size:12px;color:var(--mute);font-weight:500;background:var(--card);white
     <button class="go" id="dl" type="button">올릴 파일 받기</button>
     <label class="chk"><input type="checkbox" id="incY"> 「확인 필요」도 넣기 (표에서 확인한 뒤에만)</label>
     <div class="msg" id="m3"></div>
-    <div class="next"><b>받은 파일은 여기에 올려요</b><ol><li>판매자센터 › 발주/발송관리</li><li>「엑셀 일괄발송」 › 받은 파일 올리기</li></ol></div>
+    <div class="next"><b>받은 파일은 여기에 올려요</b><ol><li>판매자센터 › 발주/발송관리</li><li>「엑셀 일괄발송」 › 받은 파일 올리기</li></ol>
+      <div class="lkrow" style="margin:10px 0 0"><a class="lk" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">스마트스토어 판매자센터 열기 ↗</a></div></div>
     <div class="filter" role="group" aria-label="보기"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="y" aria-pressed="false">확인 필요</button><button type="button" data-f="r" aria-pressed="false">못 찾음</button></div>
     <div class="scroll"><table class="stack"><thead><tr><th>상태</th><th>상품주문번호</th><th>주문번호</th><th>받는 분</th><th>상품</th><th>송장번호</th></tr></thead><tbody id="tb"></tbody></table></div>
   </div>
@@ -477,7 +488,18 @@ var SJ = {
   $('x2').addEventListener('click', ()=>{ bills=null; mark(2,false,'아직 안 넣음'); say('m2',''); run(); });
   let pwT=null; $('pw').addEventListener('input', ()=>{ clearTimeout(pwT); pwT=setTimeout(load1,600); });
   $('incY').addEventListener('change', ()=> result && orders && bills && draw());
-  const cShow = () => { document.querySelectorAll('.cname').forEach(e => { e.textContent = $('carrier').value; }); };
+  /* 택배사 바로가기 — 기본은 각 사 공식 홈. 대리점이 알려준 접수 사이트가 따로 있으면 「주소 바꾸기」로 저장(이 브라우저에만) */
+  const CHOME = { 'CJ대한통운':'https://www.cjlogistics.com/', '우체국택배':'https://www.epost.go.kr/', '롯데택배':'https://www.lotteglogis.com/', '한진택배':'https://www.hanjin.com/', '로젠택배':'https://www.ilogen.com/' };
+  const LK='sj_links';
+  const lkGet = () => { try{ return JSON.parse(localStorage.getItem(LK)||'{}'); }catch(e){ return {}; } };
+  const cUrl = () => { const u=lkGet()[$('carrier').value]; return (u && /^https:\/\//.test(u)) ? u : CHOME[$('carrier').value]; };
+  const cShow = () => { document.querySelectorAll('.cname').forEach(e => { e.textContent = $('carrier').value; }); $('clk').href = cUrl(); $('clin').value = lkGet()[$('carrier').value] || ''; };
+  $('cled').addEventListener('click', ()=>{ $('clbox').classList.toggle('show'); if($('clbox').classList.contains('show')) $('clin').focus(); });
+  $('clsv').addEventListener('click', ()=>{ const v=$('clin').value.trim(), m=lkGet();
+    if(v && !/^https:\/\//.test(v)){ say('m2','주소는 https:// 로 시작해야 해요','bad'); return; }
+    if(v) m[$('carrier').value]=v; else delete m[$('carrier').value];
+    try{ localStorage.setItem(LK, JSON.stringify(m)); }catch(e){}
+    cShow(); $('clbox').classList.remove('show'); say('m2', v ? '바로가기 주소를 저장했어요' : '기본 주소로 되돌렸어요', 'ok'); });
   $('carrier').addEventListener('change', ()=>{ try{ localStorage.setItem(CK, $('carrier').value); }catch(e){} cShow(); if(result && orders && bills) draw(); });
   try{ const cv=localStorage.getItem(CK); if(cv && [...$('carrier').options].some(o=>o.value===cv)) $('carrier').value=cv; }catch(e){}
   $('hx').addEventListener('click', ()=>{ hSet([]); hDraw(); if(result && orders && bills) draw(); });
