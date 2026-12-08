@@ -1,5 +1,5 @@
 /* 송장 맞추기 — 화면(index)은 «항상 새 것 먼저»(옛 판을 쓰는 사고 방지), 부품은 저장해 둔 것 먼저 */
-const V = 'sj-v3';
+const V = 'sj-v4';
 const ASSETS = ['./', 'index.html', 'xlsx.full.min.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

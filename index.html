@@ -124,7 +124,7 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0;font-weight:900;lett
   <div class="bd">
     <div class="row" style="margin:0 0 12px"><div class="fld"><label for="carrier">먼저 택배사 고르기 (네이버에 이 이름으로 올라가요)</label><select id="carrier"><option>CJ대한통운</option><option>우체국택배</option><option>롯데택배</option><option>한진택배</option><option>로젠택배</option></select></div></div>
     <p class="where">받는 곳 <span><span class="cname">CJ대한통운</span> 사이트</span>›<span>운송장 출력 후</span>›<span>엑셀 다운로드</span></p>
-    <div class="lkrow"><a class="lk" id="clk" href="https://www.cjlogistics.com/" target="_blank" rel="noopener"><span class="cname">CJ대한통운</span> 사이트 열기 ↗</a><button type="button" class="lkedit" id="cled">주소 바꾸기</button></div>
+    <div class="lkrow"><a class="lk" id="clk" href="https://loisparcelp.cjlogistics.com/" target="_blank" rel="noopener"><span class="cname">CJ대한통운</span> 사이트 열기 ↗</a><button type="button" class="lkedit" id="cled">주소 바꾸기</button></div>
     <div class="lkbox" id="clbox"><input id="clin" type="url" inputmode="url" placeholder="평소 쓰는 택배 접수 사이트 주소 (https://…)" aria-label="택배사 사이트 주소"><button type="button" id="clsv">저장</button></div>
     <label class="drop" id="d2"><input type="file" id="f2"><span class="big">송장 파일을 여기에</span><span class="pick" aria-hidden="true">파일 고르기</span><span class="eg">「운송장번호」와 「고객주문번호」 칸이 있는 파일</span></label>
     <div class="got"><span aria-hidden="true">📄</span><b id="n2"></b><button type="button" id="x2">다른 파일</button></div>
@@ -491,7 +491,7 @@ var SJ = {
   let pwT=null; $('pw').addEventListener('input', ()=>{ clearTimeout(pwT); pwT=setTimeout(load1,600); });
   $('incY').addEventListener('change', ()=> result && orders && bills && draw());
   /* 택배사 바로가기 — 기본은 각 사 공식 홈. 대리점이 알려준 접수 사이트가 따로 있으면 「주소 바꾸기」로 저장(이 브라우저에만) */
-  const CHOME = { 'CJ대한통운':'https://www.cjlogistics.com/', '우체국택배':'https://www.epost.go.kr/', '롯데택배':'https://www.lotteglogis.com/', '한진택배':'https://www.hanjin.com/', '로젠택배':'https://www.ilogen.com/' };
+  const CHOME = { 'CJ대한통운':'https://loisparcelp.cjlogistics.com/', '우체국택배':'https://www.epost.go.kr/', '롯데택배':'https://www.lotteglogis.com/', '한진택배':'https://www.hanjin.com/', '로젠택배':'https://www.ilogen.com/' };
   const LK='sj_links';
   const lkGet = () => { try{ return JSON.parse(localStorage.getItem(LK)||'{}'); }catch(e){ return {}; } };
   const cUrl = () => { const u=lkGet()[$('carrier').value]; return (u && /^https:\/\//.test(u)) ? u : CHOME[$('carrier').value]; };
